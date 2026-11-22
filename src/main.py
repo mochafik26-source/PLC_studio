@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QSizePolicy,
 )
 from PySide6.QtCore import Qt
-
+from database.load import load
 
 # =========================
 # Global widgets
@@ -39,6 +39,9 @@ def update_footer():
 def add_variable():
 
     row = table.rowCount()
+
+    table.blockSignals(True)
+
     table.insertRow(row)
 
     values = [
@@ -60,7 +63,10 @@ def add_variable():
 
         table.setItem(row, column, item)
 
+    table.blockSignals(False)
+
     table.editItem(table.item(row, 1))
+
     update_footer()
 
 
@@ -85,15 +91,22 @@ def delete_variable():
     update_footer()
 
 
-def load_variables():
 
-    variables = [
-        ("1", "Motor", "BOOL", "Q0.0", "FALSE"),
-        ("2", "Temperature", "INT", "IW0", "25"),
-        ("3", "Counter", "INT", "MW10", "0"),
-        ("4", "Pressure", "REAL", "MD20", "1.5"),
-        ("5", "Emergency_Stop", "BOOL", "I0.0", "TRUE"),
-    ]
+def save(row):
+
+    
+
+    print("Name:", name)
+    print("Type:", data_type)
+    print("Address:", address)
+    print("Value:", value)
+
+    print("-------------------")
+
+def load_variables():
+    values = load()
+
+    variables = values 
 
     table.setRowCount(0)
 
@@ -236,7 +249,9 @@ table.setSelectionMode(
 table.setAlternatingRowColors(True)
 table.setShowGrid(False)
 table.verticalHeader().setVisible(False)
-
+table.itemChanged.connect(
+    lambda item: save(item.row())
+)
 content_layout.addWidget(table, 1)
 
 
