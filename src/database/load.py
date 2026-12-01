@@ -9,19 +9,4 @@ def load():
     conn.close()
     return results
 
-def save(row):
 
-    values = []
-
-    for column in range(1, 5):
-        item = table.item(row, column)
-        values.append(item.text() if item else "")
-
-    name, data_type, address, value = values
-
-    print("Name:", name)
-    print("Type:", data_type)
-    print("Address:", address)
-    print("Value:", value)
-
-    print("-------------------")

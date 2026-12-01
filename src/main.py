@@ -15,9 +15,12 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QSizePolicy,
 )
-from PySide6.QtCore import Qt
-from database.load import load
 
+from PySide6.QtCore import Qt
+
+from database.load import load
+from database.add import add
+from database.Delete import Delete
 # =========================
 # Global widgets
 # =========================
@@ -36,8 +39,42 @@ def update_footer():
     footer.setText(f"{table.rowCount()} variables")
 
 
-def add_variable():
+def save(row):
 
+    values = []
+
+    for column in range(1, 5):
+        item = table.item(row, column)
+        values.append(item.text() if item else "")
+
+    name, data_type, address, value = values
+    add(row+1, name, data_type, address, value)
+    print("Name:", name)
+    print("Type:", data_type)
+    print("Address:", address)
+    print("Value:", value)
+    print("-------------------")
+
+
+def save_variable():
+
+    row = table.currentRow()
+
+    if row < 0:
+        QMessageBox.warning(
+            window,
+            "Warning",
+            "Select a variable first."
+        )
+        return
+
+    # Finish any active cell editing
+    table.setFocus()
+
+    save(row)
+
+
+def add_variable():
     row = table.rowCount()
 
     table.blockSignals(True)
@@ -73,7 +110,7 @@ def add_variable():
 def delete_variable():
 
     row = table.currentRow()
-
+   
     if row < 0:
         QMessageBox.warning(
             window,
@@ -82,42 +119,36 @@ def delete_variable():
         )
         return
 
+    table.blockSignals(True)
+    Delete(int(table.item(row, 0).text()), table.item(row, 1).text())
     table.removeRow(row)
 
-    # Recalculate IDs
     for index in range(table.rowCount()):
         table.item(index, 0).setText(str(index + 1))
 
+    table.blockSignals(False)
+
+    load_variables()
     update_footer()
 
 
-
-def save(row):
-
-    
-
-    print("Name:", name)
-    print("Type:", data_type)
-    print("Address:", address)
-    print("Value:", value)
-
-    print("-------------------")
-
 def load_variables():
+
     values = load()
 
-    variables = values 
+    table.blockSignals(True)
 
     table.setRowCount(0)
 
-    for variable in variables:
+    for variable in values:
 
         row = table.rowCount()
+
         table.insertRow(row)
 
         for column, value in enumerate(variable):
 
-            item = QTableWidgetItem(value)
+            item = QTableWidgetItem(str(value))
 
             if column == 0:
                 item.setFlags(
@@ -125,6 +156,8 @@ def load_variables():
                 )
 
             table.setItem(row, column, item)
+
+    table.blockSignals(False)
 
     update_footer()
 
@@ -206,14 +239,17 @@ toolbar = QHBoxLayout()
 
 add_button = QPushButton("+ Add Variable")
 delete_button = QPushButton("Delete Selected")
+save_button = QPushButton("Save Variable")
 refresh_button = QPushButton("Refresh")
 
 add_button.clicked.connect(add_variable)
 delete_button.clicked.connect(delete_variable)
+save_button.clicked.connect(save_variable)
 refresh_button.clicked.connect(load_variables)
 
 toolbar.addWidget(add_button)
 toolbar.addWidget(delete_button)
+toolbar.addWidget(save_button)
 toolbar.addWidget(refresh_button)
 toolbar.addStretch()
 
@@ -249,9 +285,7 @@ table.setSelectionMode(
 table.setAlternatingRowColors(True)
 table.setShowGrid(False)
 table.verticalHeader().setVisible(False)
-table.itemChanged.connect(
-    lambda item: save(item.row())
-)
+
 content_layout.addWidget(table, 1)
 
 
