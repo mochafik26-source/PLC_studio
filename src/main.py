@@ -1,7 +1,9 @@
 
 
 import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from PySide6.QtWidgets import (
     QApplication,
     QWidget,
@@ -21,6 +23,7 @@ from PySide6.QtCore import Qt
 from database.load import load
 from database.add import add
 from database.Delete import Delete
+from Communication.main import Communication
 # =========================
 # Global widgets
 # =========================
@@ -43,12 +46,12 @@ def save(row):
 
     values = []
 
-    for column in range(1, 5):
+    for column in range(1, 6):
         item = table.item(row, column)
         values.append(item.text() if item else "")
 
-    name, data_type, address, value = values
-    add(row+1, name, data_type, address, value)
+    name, type,data_type, address, value = values
+    add(row+1, name,type, data_type, address, value)
     print("Name:", name)
     print("Type:", data_type)
     print("Address:", address)
@@ -85,6 +88,7 @@ def add_variable():
         str(row + 1),
         "New_Variable",
         "BOOL",
+        "OUTPUT",
         "M0.0",
         "FALSE"
     ]
@@ -158,7 +162,7 @@ def load_variables():
             table.setItem(row, column, item)
 
     table.blockSignals(False)
-
+    Communication()
     update_footer()
 
 
@@ -260,12 +264,13 @@ content_layout.addLayout(toolbar)
 # Variables table
 # =========================
 
-table = QTableWidget(0, 5)
+table = QTableWidget(0, 6)
 
 table.setHorizontalHeaderLabels([
     "ID",
     "Name",
     "Data Type",
+    "TYPE",
     "Address",
     "Value"
 ])
@@ -363,7 +368,7 @@ window.setStyleSheet("""
     }
 
     QTableWidget::item {
-        padding: 8px;
+        padding: 10px;
         border-bottom: 1px solid #303744;
     }
 
