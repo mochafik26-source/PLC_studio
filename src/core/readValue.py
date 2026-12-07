@@ -6,12 +6,14 @@ def Read():
     cursor.execute("SELECT Pin, value FROM variables")
 
     result = cursor.fetchall()
-    Pins = []
+    PinsTrue = []
     conn.close()
     for i in range(len(result)):
         if result[i][1] == 'TRUE':
-            Pins.append(result[i][0])
+            PinsTrue.append(result[i][0])
+        elif result[i][1] == 'FALSE':
+            PinsFalse.append(result[i][0])
         else:
             pass
 
-    return Pins
+    return PinsTrue, PinsFalse
