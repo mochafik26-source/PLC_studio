@@ -140,7 +140,7 @@ def delete_variable():
 
 
 def load_variables():
-
+    Communication()
     values = load()
 
     table.blockSignals(True)
@@ -165,7 +165,6 @@ def load_variables():
             table.setItem(row, column, item)
 
     table.blockSignals(False)
-    #Communication("Write")
     update_footer()
 
 
