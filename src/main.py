@@ -44,16 +44,19 @@ def update_footer():
 
 def save(row):
 
-    values = []
+    values = [
+        table.item(row, column).text()
+        if table.item(row, column) else ""
+        for column in range(6)
+    ]
 
-    for column in range(1, 6):
-        item = table.item(row, column)
-        values.append(item.text() if item else "")
+    id, name, data_type, type, address, value = values
 
-    name, type,data_type, address, value = values
-    add(row+1, name,type, data_type, address, value)
+    add(int(id), name, data_type, type, address, value)
+
     print("Name:", name)
-    print("Type:", data_type)
+    print("Data Type:", data_type)
+    print("Type:", type)
     print("Address:", address)
     print("Value:", value)
     print("-------------------")
@@ -162,7 +165,7 @@ def load_variables():
             table.setItem(row, column, item)
 
     table.blockSignals(False)
-    Communication()
+    #Communication("Write")
     update_footer()
 
 

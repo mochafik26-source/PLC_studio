@@ -7,6 +7,7 @@ def Read():
 
     result = cursor.fetchall()
     PinsTrue = []
+    PinsFalse = []
     conn.close()
     for i in range(len(result)):
         if result[i][1] == 'TRUE':

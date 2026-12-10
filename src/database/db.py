@@ -8,14 +8,14 @@ cursor.execute("""
     CREATE TABLE IF NOT EXISTS variables (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
-        type TEXT NOT NULL,
         Data_Type TEXT NOT NULL,
+        type TEXT NOT NULL,
         Pin TEXT NOT NULL,
         value TEXT
     )
 """)
 cursor.execute("""
-    INSERT INTO variables (name, type,Data_Type, Pin, value)
+    INSERT INTO variables (name, Data_Type, type, Pin, value)
     VALUES (?, ?, ?, ?, ?)
 """, ("Motor", "BOOL","OUTPUT", "Q0.0", "0"))
 conn.commit()

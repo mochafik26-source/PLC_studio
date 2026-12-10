@@ -1,6 +1,6 @@
 import sqlite3
 
-def add(id, name,type, address, value):
+def add(id, name,dataType ,Type, address, value):
 
     connection = sqlite3.connect("students.db")
     cursor = connection.cursor()
@@ -14,17 +14,18 @@ def add(id, name,type, address, value):
     if result == None:
         cursor.execute("""
             INSERT INTO variables
-            (id, name, type, Pin, value)
-            VALUES (?, ?, ?, ?, ?)
-            """, (id,name, type, address, value))
+            (id, name,Data_Type, type, Pin, value)
+            VALUES (?, ?, ?, ?, ?,?)
+            """, (id,name, dataType,Type, address, value))
     else:
         cursor.execute("""
             UPDATE variables
             SET name = ?,
+            Data_Type = ?,
             type = ?,
             Pin = ?,
             value = ?
             WHERE id = ?
-            """, (name, type,address, value, id))
+            """, (name, dataType, Type,address, value, id))
     connection.commit()
     connection.close()
