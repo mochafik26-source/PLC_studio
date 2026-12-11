@@ -1,4 +1,3 @@
-
 import requests
 from src.core.readValue import Read
 
@@ -6,11 +5,13 @@ def Communication():
 
     ESP_IP = "192.168.1.175"
 
-    PinsTrue, PinsFalse = Read()
+
 
     data = {
-        "True": PinsTrue,
-        "False": PinsFalse
+        "0":["INPUT","DIGITAL", "21", "HIGH"],
+        "1":["OUTPUT", "DIGITAL", "5", "HIGH"],
+        "2":["INPUT", "DIGITAL", "21", "LOW"],
+        "3":["OUTPUT", "DIGITAL", "5", "LOW"]
     }
 
     response = requests.post(
@@ -20,3 +21,4 @@ def Communication():
     )
 
     print(response.text)
+
